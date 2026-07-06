@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Finance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Expense Tracker</h1>
+
+    <!-- INPUT FORM -->
+    <div class="form">
+        <input type="text" id="name" placeholder="Expense Name">
+        <input type="number" id="amount" placeholder="Amount">
+
+        <select id="category">
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Entertainment</option>
+            <option>Education</option>
+            <option>Healthcare</option>
+            <option>Others</option>
+        </select>
+
+        <input type="date" id="date">
+
+        <button onclick="addExpense()">Add Expense</button>
+    </div>
+
+    <!-- BUDGET -->
+    <div class="budget">
+        <input type="number" id="budgetLimit" placeholder="Set Monthly Budget">
+        <button onclick="setBudget()">Set Budget</button>
+        <h3 id="budgetInfo"></h3>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary">
+        <h3 id="totalExpense">Total: ₹0</h3>
+    </div>
+
+    <!-- TABLE -->
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="expenseTable"></tbody>
+    </table>
+
+    <!-- CHARTS -->
+    <div class="charts">
+        <canvas id="pieChart"></canvas>
+        <canvas id="barChart"></canvas>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
